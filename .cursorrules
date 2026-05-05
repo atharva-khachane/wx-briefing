@@ -1,0 +1,31 @@
+# wx-briefing Cursor Rules
+
+## Project context
+This is an AI-powered aviation weather briefing assistant.
+The rule engine (src/risk/engine.py) is the decision maker — NOT the LLM.
+The LLM only explains decisions in plain English.
+
+## Code style
+- Use Python type hints everywhere
+- Write docstrings for every public function
+- Use dataclasses or TypedDict for structured data (no raw dicts)
+- Max function length: 40 lines. If longer, refactor.
+- No print() in production code — use Python logging module
+
+## Architecture rules
+- src/ingestion/ — only API calls and raw data fetching
+- src/parser/ — only parsing logic, no API calls
+- src/risk/ — only scoring logic, no API calls, no LLM calls
+- src/llm/ — only LLM communication, receives pre-structured data
+- app.py — only Streamlit UI code, orchestrates the above modules
+
+## Testing rules
+- Every function in src/risk/ and src/parser/ must have a unit test
+- Tests must use hardcoded sample data, not live API calls
+- Run tests with: pytest tests/ -v
+
+## Git rules
+- Branch naming: feat/<phase-name>, chore/<task>, fix/<description>
+- Commit messages: conventional commits format (feat:, fix:, chore:, test:)
+- Never commit .env files
+- Always merge feature branches into develop, then develop into main
